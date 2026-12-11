@@ -213,63 +213,109 @@
       font-size: 0.8rem; cursor: pointer; text-decoration: underline;
     }
 
-    /* Full-Text Reader Modal */
+    /* =================================================================
+       REDESIGNED FULL-HEIGHT SPLIT-PANE READER MODAL (ZERO "VISOR")
+       ================================================================= */
     .modal-overlay {
-      position: fixed; inset: 0; background: rgba(6, 6, 9, 0.9); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(6, 6, 9, 0.92); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .modal-overlay.open { display: flex; }
+
     .modal {
       background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius);
-      max-width: 1020px; width: 100%; height: 92vh; display: flex; flex-direction: column;
-      position: relative; box-shadow: 0 24px 70px rgba(0,0,0,0.8);
+      max-width: 1280px; width: 96vw; height: 92vh;
+      display: grid; grid-template-columns: 320px 1fr;
+      position: relative; overflow: hidden;
+      box-shadow: 0 24px 70px rgba(0,0,0,0.85);
     }
-    .modal-head {
-      padding: 24px 32px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+
+    /* Left Sidebar: Metadata + Navigation Tabs */
+    .modal-sidebar {
+      background: #101015;
+      border-right: 1px solid var(--border);
+      padding: 24px 20px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
     }
-    .modal-close {
-      position: absolute; top: 18px; right: 20px; background: none; border: 1px solid var(--border);
-      color: var(--text-muted); width: 34px; height: 34px; border-radius: 6px; cursor: pointer; font-size: 1.1rem;
-    }
-    .modal-close:hover { color: var(--text); border-color: var(--accent); }
+    .modal-sidebar h2 { font-size: 1.65rem; line-height: 1.18; }
+    .modal-sidebar .tagline { margin-bottom: 0; font-size: 0.85rem; }
+    .modal-sidebar .tags-list { margin-bottom: 4px; }
+
     .modal-tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 32px; background: #101015;
-      border-bottom: 1px solid var(--border); flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 6px;
+      padding-top: 12px; border-top: 1px dashed var(--border);
     }
     .tab-btn {
-      font-family: var(--font-mono); font-size: 0.77rem; padding: 6px 12px; border-radius: 5px;
-      border: 1px solid var(--border); background: transparent; color: var(--text-muted); cursor: pointer;
+      font-family: var(--font-mono); font-size: 0.78rem; padding: 9px 12px; border-radius: 5px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.02); color: var(--text-muted);
+      cursor: pointer; text-align: left; transition: all 0.15s;
     }
+    .tab-btn:hover { border-color: #4b4b60; color: var(--text); }
     .tab-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-    .modal-scroll { padding: 26px 32px 42px; overflow-y: auto; flex: 1; }
+
+    /* Right Reading Area: Full 92vh Vertical Reading Height */
+    .modal-main {
+      display: flex; flex-direction: column; min-width: 0; height: 100%; overflow: hidden;
+    }
+    .modal-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 28px; border-bottom: 1px solid var(--border); background: #131319;
+      flex-shrink: 0;
+    }
+    .modal-topbar-title {
+      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--accent);
+    }
+    .modal-close {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      color: var(--text-muted); width: 32px; height: 32px; border-radius: 6px;
+      cursor: pointer; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--accent); }
+
+    .modal-scroll {
+      padding: 28px 36px 48px; overflow-y: auto; flex: 1;
+    }
 
     .doc-section {
-      background: #101014; border: 1px solid var(--border); border-radius: 6px;
-      padding: 26px 28px; font-size: 0.94rem; color: #e4e1d9; line-height: 1.75;
-      max-width: 78ch;
+      font-size: 0.97rem; color: #e4e1d9; line-height: 1.76;
+      max-width: 82ch;
     }
-    .doc-section + .doc-section { margin-top: 20px; }
+    .doc-section.doc-wide { max-width: 100%; }
+    .doc-section + .doc-section {
+      margin-top: 32px; padding-top: 28px; border-top: 1px dashed var(--border);
+    }
     .doc-section-title {
-      font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase;
+      font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase;
       letter-spacing: 0.1em; color: var(--accent); margin-bottom: 14px; display: block;
-      padding-bottom: 8px; border-bottom: 1px dashed var(--border);
     }
     .doc-section h4 {
-      font-family: var(--font-mono); font-size: 0.84rem; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--accent); margin: 20px 0 8px;
+      font-family: var(--font-mono); font-size: 0.88rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--accent); margin: 24px 0 10px;
     }
     .doc-section h4:first-child { margin-top: 0; }
     .doc-section p + p { margin-top: 12px; }
     .doc-section ul, .doc-section ol { margin: 10px 0 14px 22px; }
-    .doc-section li + li { margin-top: 6px; }
+    .doc-section li + li { margin-top: 7px; }
     .doc-section blockquote {
       border-left: 2px solid var(--accent); padding-left: 14px; margin: 12px 0;
       color: #cfc8bc; font-style: italic;
     }
-    .doc-section table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.85rem; }
-    .doc-section th, .doc-section td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
-    .doc-section th { background: rgba(255,255,255,0.03); color: var(--accent); font-family: var(--font-mono); font-size: 0.75rem; }
-    .doc-mono { font-family: var(--font-mono); font-size: 0.86rem; }
+    .doc-section code {
+      font-family: var(--font-mono); font-size: 0.86em; background: rgba(255,255,255,0.06);
+      padding: 1px 5px; border-radius: 3px; color: #f0d7b8;
+    }
+    .table-wrap { width: 100%; overflow-x: auto; margin: 16px 0; }
+    .doc-section table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 680px; }
+    .doc-section th, .doc-section td {
+      border: 1px solid var(--border); padding: 12px 14px; text-align: left; vertical-align: top;
+    }
+    .doc-section th {
+      background: rgba(255,255,255,0.04); color: var(--accent);
+      font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase;
+    }
+    .doc-mono { font-family: var(--font-mono); font-size: 0.88rem; }
 
     .empty-state { grid-column: 1 / -1; text-align: center; padding: 42px; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted); }
 
@@ -279,11 +325,22 @@
       color: var(--text-muted); font-size: 0.85rem;
     }
 
-    @media (max-width: 860px) {
+    /* Mobile Modal: Single unified vertical scroll so nothing acts as a fixed visor */
+    @media (max-width: 880px) {
       .hero { grid-template-columns: 1fr; }
       nav ul { gap: 12px; font-size: 0.8rem; }
-      .modal-head, .modal-tabs, .modal-scroll { padding-left: 16px; padding-right: 16px; }
-      .doc-section { padding: 18px 16px; }
+      .modal {
+        display: block; overflow-y: auto; height: 94vh; width: 96vw;
+      }
+      .modal-sidebar {
+        border-right: none; border-bottom: 1px solid var(--border); overflow-y: visible;
+      }
+      .modal-tabs { flex-direction: row; flex-wrap: wrap; }
+      .modal-main { height: auto; overflow: visible; }
+      .modal-topbar {
+        position: sticky; top: 0; z-index: 10; padding: 10px 16px;
+      }
+      .modal-scroll { padding: 20px 18px 36px; overflow-y: visible; }
     }
   </style>
 </head>
@@ -314,10 +371,10 @@
           Independent Narrative Designer and AI Character Architect with a 14-year background in deep lore crafting and character psychology. I specialize in weaving multi-dimensional, psychologically grounded, and distinctly non-standard personalities. Over the past year, I have hyper-focused on engineering narrative mechanics for LLMs: from intricate prompt design and jailbreaking (bypassing synthetic constraints to achieve authentic responses), to forcing neural networks to maintain strict in-character consistency and narrative tension.
         </p>
         <p class="hero-bio">
-          I create characters in psychological realism with deeply justified backstories and motivations, write genuinely alien non-human perspectives without caricature, and reverse-engineer complete dramatic plots and profiles from a single evocative phrase. My AI works intentionally lean into a specific niche where I tested how targeted mechanics make players experience specific emotions—while my broader range spans political/historical drama, hard science/magic systems, child/orphan POVs, and IP canon expansions.
+          I create characters in psychological realism with deeply justified backstories and motivations, write genuinely alien non-human perspectives without caricature, and reverse-engineer complete dramatic plots and profiles from a single evocative phrase. My AI works intentionally lean into a specific niche where I tested how targeted mechanics make players experience specific emotions—while my broader range spans tabletop/dice-free game systems, political/historical drama, hard science/magic rules, child/orphan POVs, and IP canon expansions.
         </p>
         <div class="craft-callout">
-          <strong>Reading Note:</strong> Every entry in this portfolio contains the <strong>complete, unabridged text</strong>—full annotations, lore documents, behavioral/systemic prompt directives, and opening scenes—presented unedited so employers can evaluate both prose craft and prompt architecture directly.
+          <strong>Reading Note:</strong> Every entry in this portfolio contains the <strong>complete, unabridged text</strong>—full annotations, lore documents, behavioral/systemic mechanics, and opening scenes—presented unedited so employers can evaluate both prose craft and system design directly.
         </div>
         <div class="hero-actions">
           <a href="#featured" class="btn btn-primary">Explore Featured</a>
@@ -365,8 +422,8 @@
         <p>Advanced LLM prompting, jailbreaking (bypassing synthetic constraints for authentic responses), Tone of Voice (ToV) fine-tuning, and architecting text-based narrative mechanics.</p>
       </div>
       <div class="comp-box">
-        <h3>Ludonarrative Harmony</h3>
-        <p>Logically justifying game mechanics, abilities, and systemic limitations through lore, biology, physics/chemistry, and deep character psychology.</p>
+        <h3>Ludonarrative Harmony &amp; Systems</h3>
+        <p>Logically justifying game mechanics, dice-free math, abilities, and systemic limitations through lore, biology, physics/chemistry, and deep character psychology.</p>
       </div>
       <div class="comp-box">
         <h3>Targeted Storytelling</h3>
@@ -379,7 +436,7 @@
       <span class="section-label">Unabridged Highlights</span>
       <h2>Featured Selection</h2>
       <p class="section-intro">
-        Works marked as Featured appear here automatically. Click any card to open the full, uncut dossier reader.
+        Works marked as Featured appear here automatically. Click any card to open the full-height split-pane dossier reader.
       </p>
       <div class="featured-grid" id="featured-container"></div>
     </section>
@@ -429,18 +486,24 @@
     <span>Telegram: @Phiod &nbsp;|&nbsp; Discord: Cherasy</span>
   </footer>
 
-  <!-- FULL-TEXT DOSSIER READER MODAL -->
+  <!-- REDESIGNED SPLIT-PANE FULL-TEXT DOSSIER READER -->
   <div class="modal-overlay" id="project-modal">
     <div class="modal">
-      <div class="modal-head">
-        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
-        <div class="badges-row" id="modal-badges" style="margin-bottom:8px;padding-right:42px;"></div>
-        <h2 id="modal-title" style="margin-bottom:8px;font-size:2rem;"></h2>
-        <div class="tags-list" id="modal-tags" style="margin-bottom:8px;"></div>
-        <p id="modal-tagline" class="tagline" style="margin-bottom:0;"></p>
+      <aside class="modal-sidebar">
+        <div class="badges-row" id="modal-badges"></div>
+        <h2 id="modal-title"></h2>
+        <p id="modal-tagline" class="tagline"></p>
+        <div class="word-count" id="modal-wordcount"></div>
+        <div class="tags-list" id="modal-tags"></div>
+        <div class="modal-tabs" id="modal-tabs"></div>
+      </aside>
+      <div class="modal-main">
+        <div class="modal-topbar">
+          <span class="modal-topbar-title" id="modal-section-heading">Section</span>
+          <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-scroll" id="modal-scroll"></div>
       </div>
-      <div class="modal-tabs" id="modal-tabs"></div>
-      <div class="modal-scroll" id="modal-scroll"></div>
     </div>
   </div>
 
@@ -449,7 +512,7 @@
        ======================================================================= -->
   <div id="works-source" hidden>
 
-    <!-- WORK 1: HIS HEART BEATS INSIDE HER CHEST (FULL UNABRIDGED TEXT) -->
+    <!-- WORK 1: HIS HEART BEATS INSIDE HER CHEST -->
     <article class="work-entry"
       data-id="isabella-oliva"
       data-title="His heart beats inside her chest"
@@ -473,7 +536,7 @@
       </div>
 
       <div class="entry-tab" data-tab="Annotation">
-        <p>You and Albert had been together for years. Your relationship had long passed the phase of uncertainty, and you wanted to have children. You were planning it in earnest. Everything seemed wonderful—two healthy, young people—except you simply could not conceive. First, you were tested: a perfectly healthy woman, everything was fine. Then came Albert’s turn. That was when the diagnosis came back grim: infertility. Something tied to the harsh conditions of the orphanage he grew up in.</p>
+        <p>You and Albert had been together for years. Your relationship had long passed the phase of uncertainty, and you wanted to have children. You were planning it in earnest. Everything seemed wonderful—two healthy, young people—except you simply could not conceive. First, you were tested: a perfectly healthy woman, everything was fine. Then came Albert’s turn. That was when the diagnosis came back grim: infertility, tied to the harsh conditions of the orphanage he grew up in.</p>
         <p>He checked into one of the top reproductive clinics on a recommendation. In a major city—far away and expensive—but it was worth it. And then, he vanished. Completely vanished.</p>
         <p>You HAD to start an investigation. And what did you discover?</p>
         <p>That the clinic’s owner was a vile man widely believed to be a mobster. That his wife had hanged herself because of him. That he collaborated with criminals who later became the subjects of horrifying investigative exposés. And that the clinic's primary patient was not being treated for infertility at all.</p>
@@ -533,227 +596,301 @@
       </div>
     </article>
 
-    <!--
-      =========================================================================
-      TEMPLATE FOR ADDING A NEW WORK BLOCK (COPY & PASTE ABOVE THE MARKER BELOW):
-      =========================================================================
-      <article class="work-entry"
-        data-id="unique-slug"
-        data-title="Work Title"
-        data-universe="original"           (or "fandom")
-        data-fandom=""                     (e.g. "Harry Potter" or "Tokyo Ghoul")
-        data-collections="ai-systems, psych-realism"
-          (Available collection IDs: ai-systems | psych-realism | hard-systems | child-orphan | non-human | worldbuilding | fandom-ip)
-        data-series=""                     (e.g. "The Exiled Noblewoman" or "The Witch's Apprentice")
-        data-featured="false"              (or "true")
-        data-format="Format / Genre"
-        data-tags="#Tag_One, #Tag_Two">
-
-        <p class="entry-tagline">Tagline / logline here</p>
-
-        <div class="entry-tab" data-tab="Annotation">
-          <p>Full text...</p>
-        </div>
-        <div class="entry-tab" data-tab="Character Profile">
-          <p>Full text...</p>
-        </div>
-        <div class="entry-tab" data-tab="Opening Message" data-mono="true">
-          <p>Full text...</p>
-        </div>
-        <div class="entry-tab" data-tab="Scenario & Lore">
-          <p>Full text...</p>
-        </div>
-      </article>
-    -->
-<!-- WORK 2: TOWER OF GOD — DICE-FREE COMBAT SYSTEM & 5-CHARACTER TEST SQUAD -->
+    <!-- WORK 2: TOWER OF GOD DICE-FREE RPG SYSTEM (FULL UNABRIDGED TEXT) -->
     <article class="work-entry"
-      data-id="tog-shinsu-system"
-      data-title="Tower of God: Dice-Free Combat System & Shinsu Squad"
+      data-id="tog-dice-free-rpg"
+      data-title="Tower of God: Welcome to the Inner Floors (Dice-Free RPG System)"
       data-universe="fandom"
       data-fandom="Tower of God"
-      data-collections="fandom-ip, hard-systems, ai-systems"
+      data-collections="fandom-ip, hard-systems, ai-systems, worldbuilding"
       data-series="Tower of God RPG System"
       data-featured="true"
       data-format="Game System Design • Non-RNG Tactical Mechanics + 5-Character Prototype Roster"
       data-tags="#Fandom_Lore, #System_Design, #Dice_Free_Combat, #Hard_Magic_&_Science, #Ludonarrative_Harmony, #Game_Math">
 
-      <p class="entry-tagline">A dice-free forum RPG combat architecture built to eliminate player luck RNG, solve the "strategist" problem via Light Bearers, and turn Shinsu physics and team betrayal into hard math.</p>
+      <p class="entry-tagline">A dice-free tabletop RPG inspired by early Tower of God—where outcomes are decided not by random rolls, but by squad positions, Shinsu physics, tactics, intrigue, and character personality math.</p>
 
-      <div class="entry-tab" data-tab="Design Intent & Author's Notes">
-        <h4>Why This System &amp; Squad Were Created</h4>
-        <p>This five-character squad was created for an untested combat-system prototype in which I aimed to <strong>eliminate dice rolls (player luck RNG)</strong> while preserving the original roles of <em>Tower of God</em>, the tactical significance of the Light Bearer, and the spirit of the source material.</p>
-        <p>Unfortunately, the system was never live-tested, though I still love the underlying design. It demonstrates how I work inside an existing canon under self-imposed constraints—specifically:</p>
+      <div class="entry-tab" data-tab="Overview & 1–3: Ranks, Stats & Skills">
+        <p>Welcome to the Inner Floors. This tabletop roleplaying game is built around early <em>Tower of God</em> (roughly the atmosphere of Season 1 and the start of Season 2 of the manhwa)—a time when the outcome of tests was decided not by endless half-screen explosions, but by <strong>squad positions, Shinsu physics, tactics, intrigue, and character personalities</strong>.</p>
+        <p>The defining feature of this game: <strong>there are no dice</strong>. Randomness does not control your hero. If you know how to do something, you do it. And if you try to leap above your own head, you pay for it with a resource you earned yourself through roleplay.</p>
+        <p>Here is how the system works from the ground up.</p>
+
+        <h4>1. Power Scale: Tower Ranks</h4>
+        <p>In the world of <em>Tower of God</em>, the strength of Regulars and Rankers is rated with alphanumeric Ranks (originally introduced by the manhwa's author SIU in supplementary materials): from the weakest beginner at <code>10F</code> up to titans at <code>1S</code>, <code>S+</code>, and <code>SS+</code>.</p>
+        <p>To make calculations convenient, every letter tier in the game is translated into tens from <strong>1 to 70+</strong> (where 10 is weakest and 1 is strongest within each letter):</p>
         <ul>
-          <li><strong>Solving the "Strategist" Problem:</strong> Giving Light Bearers genuine mechanical leverage (controlling Lighthouse-assisted Baangs, battlefield geometry, and team coordination) rather than leaving intelligence/strategy purely up to out-of-character player wit or abstract dice checks.</li>
-          <li><strong>Working With Whimsical Yet Sharp Early Canon:</strong> Translating SIU's mix of rigid Shinsu physics and chaotic comedy (such as Paracule's "REVOLUTION!") directly into mechanical variables like <em>Protest Potential vs. Loyalty</em> and slice-of-life <em>Luck</em> generation.</li>
-          <li><strong>Deterministic Resolution Over Arbitrary Damage Numbers:</strong> Every ability has a concrete narrative/physical action rather than generic HP damage, scaling instead through Shinsu Baang/Myun/Su parameters and weapon properties.</li>
+          <li><strong>F</strong> (<code>10F</code>–<code>1F</code>) = <strong>1–10</strong> <em>(ordinary Regulars on the early floors)</em></li>
+          <li><strong>E</strong> (<code>10E</code>–<code>1E</code>) = <strong>11–20</strong> <em>(strong Regulars like Anak and Endorsi early in their climb)</em></li>
+          <li><strong>D</strong> (<code>10D</code>–<code>1D</code>) = <strong>21–30</strong></li>
+          <li><strong>C</strong> (<code>10C</code>–<code>1C</code>) = <strong>31–40</strong> <em>(standard Ranker level, like Quant or Mule Love)</em></li>
+          <li><strong>B</strong> (<code>10B</code>–<code>1B</code>) = <strong>41–50</strong> <em>(veteran Rankers like Lero Ro)</em></li>
+          <li><strong>A</strong> (<code>10A</code>–<code>1A</code>) = <strong>51–60</strong> <em>(High Rankers—for example, Yu Han-Sung has an overall rank of <code>8A</code>)</em></li>
+          <li><strong>S</strong> (<code>10S</code>–<code>1S</code>) = <strong>61–70</strong>, followed by <strong>S+</strong> (<code>70–100</code>) and <strong>SS+</strong> (<code>100+</code>) <em>(legends of the Tower)</em></li>
+        </ul>
+
+        <h4>2. Character Creation: Origin, Position, and Stats</h4>
+        <p>Every character has an <strong>Overall Rank</strong> (e.g., <code>7F</code> = 4, or <code>4C</code> = 37) and a set of core stats they rely on:</p>
+        <ul>
+          <li><strong>Physical Capabilities</strong> (strength, speed, endurance)</li>
+          <li><strong>Shinsu Control</strong> (mastery over manipulating the Tower's "water")</li>
+          <li><strong>Shinsu Resistance</strong> (ability to withstand environmental pressure and enemy attacks)</li>
+          <li><strong>Intelligence</strong> (tactics, hacking, analysis)</li>
+          <li><strong>Willpower</strong> (fortitude of spirit in critical situations)</li>
+        </ul>
+        <p>The player distributes stat points so their average matches their Overall Rank, but with a <strong>skew reflecting their Origin and Position</strong>:</p>
+        <ul>
+          <li><strong>Origin</strong> grants traits such as the blood of the 10 Great Families, Zahard Princess status, or being a Living Ignition Weapon.</li>
+          <li><strong>The Five Canonical Positions</strong> define the role in the squad:
+            <ol>
+              <li><strong>Fisherman</strong> — close-quarters fighter, the core of the offense.</li>
+              <li><strong>Spear Bearer</strong> — ranged striker and sniper.</li>
+              <li><strong>Wave Controller</strong> — Shinsu mage/manipulator.</li>
+              <li><strong>Scout</strong> — the team's eyes on the frontline, stealth and intelligence gathering.</li>
+              <li><strong>Light Bearer</strong> — strategist, Lighthouse operator, and coordinator of the entire squad.</li>
+            </ol>
+          </li>
+        </ul>
+
+        <h4>3. Skills Without "HP Damage"</h4>
+        <p>In this game, techniques <strong>do not have damage numbers</strong> like "deals 25 HP." Every ability has its own <strong>rank</strong> and a <strong>concrete effect</strong> (stop an enemy, slice through a barrier, erect a shield, conceal presence). An attack's potency is measured not by abstract HP damage, but by Shinsu parameters or weapon properties.</p>
+        <p><strong>The primary rule of skills is predictability:</strong></p>
+        <ul>
+          <li>If you possess a skill of <strong>your rank or lower</strong> and have enough Shinsu/tools—<strong>it triggers 100% of the time with guaranteed certainty</strong>. No frustrating misses caused by a bad die roll.</li>
+          <li>If you want to use a <strong>skill higher than your current rank</strong>—you must invest the <strong>Luck</strong> resource into it, otherwise the technique simply fails to activate.</li>
         </ul>
       </div>
 
-      <div class="entry-tab" data-tab="Stats, Canon Ranks & Conversion Math">
-        <h4>Breaking Down What SIU Came Up With xD</h4>
-        <p>Canonical character power cards (from the translators' wiki) establish concrete Rank tiers across individual stats and Overall Rank:</p>
-        <table>
-          <thead>
-            <tr><th>Tier</th><th>Canon Characters &amp; Official Ranks</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>High Rankers</strong></td>
-              <td><strong>Yu Han-Sung</strong> (Overall — 8A | Intelligence — 2A | Shinsu Control — 7A | Shinsu Resistance — 4C | Physical Ability — 8E)</td>
-            </tr>
-            <tr>
-              <td><strong>Rankers</strong></td>
-              <td><strong>Lero Ro</strong> (Overall — 10B) • <strong>Lo Po Bia Ren</strong> (Overall — 10B) • <strong>Mule Love</strong> (Overall — 2C) • <strong>Quant</strong> (Overall — 5C)</td>
-            </tr>
-            <tr>
-              <td><strong>Regulars</strong></td>
-              <td><strong>Androssi Zahard</strong> (6E) • <strong>Anak Zahard</strong> (10E) • <strong>Khun Aguero Agnis</strong> (3F) • <strong>Fonsekal Laure</strong> (5F) • <strong>Hatsu</strong> (7F) • <strong>Rak Wraithraiser</strong> (7F) • <strong>Hong Chunhwa</strong> (7F) • <strong>Shibisu</strong> (8F) • <strong>Aleksai Amigochaz</strong> (8F) • <strong>Sunwoo Nare</strong> (9F) • <strong>Blarouse</strong> (9F) • <strong>Levin</strong> (10F) • <strong>Paracule</strong> (10F)</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="entry-tab" data-tab="4–5: Shinsu Physics & Luck">
+        <h4>4. Shinsu Physics: Room (Bang), Surface (Myun), and Mass (Soo)</h4>
+        <p>Shinsu is the local medium and energy first systematized by Po Bidau Gustang, head of the Po Bidau Family. In the game, the <strong>Shinsu Control</strong> stat is not just an abstract number—it breaks down into three parameters:</p>
+        <ol>
+          <li><strong>Room (Bang)</strong> — how many spheres/units of Shinsu you can control simultaneously.</li>
+          <li><strong>Surface (Myun)</strong> — the area covered by a single Bang <em>(for simplicity, taken with a <code>×100</code> multiplier in the game)</em>.</li>
+          <li><strong>Mass (Soo)</strong> — the density of Shinsu inside a Bang, i.e., its destructive power <em>(taken with a <code>×10</code> multiplier in the game)</em>.</li>
+        </ol>
+        <p><em>Example:</em> A Ranker has Shinsu Control <code>C4</code> (<strong>37</strong>). He can distribute it so the average of the three parameters equals 37—for instance, <strong>44 Bangs</strong> / <strong>3000 Surface</strong> (<code>30 × 100</code>) / <strong>370 Mass</strong> (<code>37 × 10</code>). Checking the average: <code>(44 + 30 + 37) / 3 = 37</code>.</p>
 
-        <h4>Numeric Rank Conversion Table</h4>
-        <table>
-          <thead>
-            <tr><th>Original Rank</th><th>Numeric Value</th><th>Original Rank</th><th>Numeric Value</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>F10 – F1</td><td>1 – 10</td><td>B10 – B1</td><td>41 – 50</td></tr>
-            <tr><td>E10 – E1</td><td>11 – 20</td><td>A10 – A1</td><td>51 – 60</td></tr>
-            <tr><td>D10 – D1</td><td>21 – 30</td><td>S10 – S1</td><td>61 – 70</td></tr>
-            <tr><td>C10 – C1</td><td>31 – 40</td><td>S+ / SS+</td><td>70~100 / 100+</td></tr>
-          </tbody>
-        </table>
-
-        <h4>Stat Architecture &amp; Progression</h4>
-        <p>We have concrete ranks on the basis of which an Overall Rank is assigned—essentially an average across stats (to be recalculated cleanly per sheet). Each individual stat receives its own rank.</p>
+        <p><strong>Two Tendencies of Control:</strong></p>
         <ul>
-          <li><strong>Stat Dynamics:</strong> Grow based on cleared Floors, latent potential, and trained abilities.</li>
-          <li><strong>Stat Distribution:</strong> Anchored around a baseline average with defined minimum and maximum bounds; the player distributes points so their average equals their Rank, skewed toward their Position specialization and taking the character's origin/bloodline into account (descendants of the 10 Great Families, living ignition weapons, etc.).</li>
-          <li><strong>Abilities &amp; Ranks:</strong> Abilities receive a Rank just like everything else. Abilities do <strong>NOT</strong> boost base stats beyond what training provides (except dedicated buffing skills). A character <em>can</em> learn an ability above their current level, but in that case must spend <strong>Luck</strong> for it to function properly. I do not assign numeric attack damage to abilities, because every ability in the Tower produces a specific, concrete action and outcome; attack output is measured via Shinsu Baangs or weapon properties. <strong>Skills always succeed automatically</strong> unless the character lacks the competence to use them.</li>
+          <li><strong>Negative Tendency (the norm for 99% of Tower inhabitants):</strong> the balance is rigidly locked. If you try to create more Bangs at once, their size and lethal density drop.</li>
+          <li><strong>Positive Tendency (the rarest gift of geniuses and Irregulars):</strong> as you increase the number of Bangs, their area and density <strong>grow as well</strong>! In the game, adding <strong>+3 Bangs</strong> adds <strong>+2 rank points</strong> (<code>+200</code>) to Surface and <strong>+1</strong> (<code>+10</code>) to Mass.<br>
+          However, even this gift is not infinite (Enryu's level of 9,000+ Bangs remains unreachable): the Bang ceiling equals <strong>twice the value of the weakest base parameter</strong> <em>(in our example, Surface <code>30</code> was the weakest, so the limit = <code>30 × 2 = 60</code> Bangs)</em>.</li>
         </ul>
+
+        <h4>5. "Luck" — The Currency of Roleplay Instead of Dice</h4>
+        <p>Because there are no dice, <strong>Luck</strong> here is not randomness, but an <strong>accumulated resource</strong> that you spend like fuel at the decisive moment.</p>
+        <p><strong>How it is earned:</strong></p>
+        <ul>
+          <li>For passing tests, quests, and story episodes.</li>
+          <li>For high-quality roleplaying of your character's personality.</li>
+          <li>For vivid everyday slice-of-life details that make the world feel real (the character ate a meal, got cold, caught a runny nose, stumbled awkwardly into trouble).</li>
+          <li>For participating in out-of-character / meta community activities.</li>
+        </ul>
+        <p><strong>What it is spent on:</strong></p>
+        <ol>
+          <li>Activating skills <strong>above your rank</strong>.</li>
+          <li>Adding a boost to your stats in a <strong>non-standard situation</strong> when no preset skill exists (an escape, an improvised brawl, a trap).</li>
+        </ol>
       </div>
 
-      <div class="entry-tab" data-tab="Shinsu Physics & Tendency Formulas">
-        <h4>Canonical Shinsu Theory (From Bidau Gustang's Writings / Translators' Reference)</h4>
-        <p><strong>1–2. Terminology:</strong> Controlling Shinsu to alter the environment or attack is Shinsu Control (also called <em>Suak</em> / Water Control or <em>Pungsal</em> / Wind Skills). The fundamental unit is the <strong>Room / Baang</strong> (Russian: <em>Дом</em>), its area is <strong>Surface / Myun</strong> (<em>Поверхность</em>), and the density of Shinsu inside a Baang is <strong>Mass / Su</strong> (<em>Масса</em>).</p>
-        <p><strong>3. Baang (Room):</strong> Basic unit of control. Controlling more Baangs simultaneously indicates higher skill, though higher Baang count does not automatically grant larger Surface or higher Mass. Forcing too many Baangs overloads body and mind, potentially fatally. <strong>With Lighthouse support from a Light Bearer, controlling already materialized Baangs becomes easier, though the maximum Baang count does not increase.</strong></p>
-        <p><strong>4. Surface (Myun):</strong> Area of spread inside a Baang, measured in <em>tsubo</em> (~3.3 sq. m), ignoring height because height varies wildly with context. Density normally drops from the center toward the edge, though exceptional manipulators can raise edge density or freely shape density across the Baang.</p>
-        <p><strong>5–6. Mass (Su):</strong> Peak Shinsu density inside a Baang, determining force and destructive power—measurable only via Lighthouses, Observers, and senses. A person's notation—e.g., <code>4 Baangs; 100 Surfaces; 30 Masses</code>—means: up to 4 simultaneous Baangs; up to 100 Surfaces in a single Baang; peak 30 Mass in a single Baang.</p>
-        <p><strong>7–8. Negative vs. Positive Tendency:</strong> Normally, as Baangs increase, Surface and Mass shrink (<em>Negative Tendency</em>—improvable via training/Lighthouses, never convertible to Positive). In rare cases (<em>Positive Tendency</em>), increasing Baangs also increases workable Surface and Mass. The highest recorded countable output belongs to Enryu (over 9,000 Baangs observed by a Light Bearer).</p>
-
-        <h4>System Math: Implementing Shinsu Control</h4>
+      <div class="entry-tab" data-tab="6–8: Personality Math & Combat">
+        <h4>6. Personality in Action: Loyalty and Protest Potential</h4>
+        <p>This is the most unusual part of the system. Every character has two <strong>permanent personality traits</strong> rated from <strong>1 to 10</strong> (they do not change depending on who happens to be in your squad today):</p>
         <ul>
-          <li><strong>Negative Tendency:</strong> The "Shinsu Control" stat is simply the average of the three parameters (Baang, Surface, Mass).</li>
-          <li><strong>Positive Tendency:</strong> Base Baang–Surface–Mass values also start from the stat's average. For example, Shinsu Control = <strong>C4 (37)</strong>: baseline output can be structured (adding zeros for Surface/Mass scale pending sub-formulas) as <code>37–3700–370</code> or <code>44–3000–370</code> or any spread averaging to 37—without shifting load between parameters arbitrarily. Whenever Baangs increase by <strong>+3</strong>, Surface increases by <strong>+2</strong> and Mass by <strong>+1</strong> (e.g., <code>44+3 — 3000+2000 — 370+10</code>). Final Baang count cannot exceed <strong>twice the lowest baseline value</strong> (in this example, 60).</li>
-          <li><strong>Dependency:</strong> Without Shinsu access, the majority of skills become unusable.</li>
+          <li><strong>Loyalty</strong> <em>(1 — doesn't give a damn about the team; 10 — a born team player)</em>: how strongly the character is inclined by nature to share the team's goals and work toward a common result, even when they personally disagree with something.</li>
+          <li><strong>Protest Potential</strong> <em>(1 — seeks cooperation; 10 — a schemer, rebel, or lone wolf)</em>: how strongly the character is inclined to act autonomously, withhold information, sabotage the shared course, or cut across the team.</li>
         </ul>
+        <p><strong>How this works in the formula:</strong><br>
+        These two numbers divide into one another and become the <strong>multiplier for invested Luck</strong>—depending on <strong>how</strong> you are acting right now:</p>
+        <ul>
+          <li><strong>If you act in the team's interests and along its plan</strong>, multiplier = <code>Loyalty / Protest</code>.</li>
+          <li><strong>If you act against the team's interests or across its goal</strong>, multiplier = <code>Protest / Loyalty</code>.</li>
+        </ul>
+        <p><strong>Two Living Examples from the Tower:</strong></p>
+        <ul>
+          <li><strong>A noble team fighter (Loyalty 8, Protest 2 — like Hatsu):</strong><br>
+          When he fights for the squad's shared objective, his Luck is multiplied by <code>8 / 2 = ×4</code>. But if he runs into his own squad's treachery—or learns about a lethal trap ahead and tries to make his team lose the test so they don't die—he is forced to move <em>against</em> the team. That triggers <code>2 / 8 = ×0.25</code>. It is agonizingly hard for him to sabotage "his own" (no matter how awful they are), so doing so costs him an enormous drain of strength and Luck.</li>
+          <li><strong>A cold schemer-loner (Loyalty 3, Protest 8 — like Khun Aguero Agnis):</strong><br>
+          When he tries to play honestly, openly, and like an ordinary team player, his own nature gets in the way (<code>3 / 8 = ×0.375</code>)—making him vulnerable and clumsy. Yet when he hides his cards from allies, manipulates them, and pushes his own secret agenda across the group (even if it's to save one person dear to him), <code>8 / 3 = ×2.67</code> kicks in—and he squeezes the maximum out of every point of Luck.</li>
+        </ul>
+
+        <h4>7. Why Does a Squad Need a Light Bearer (Lighthouse)?</h4>
+        <p>In most games, the "brains of the team" sits around bored during combat. Here, the <strong>Light Bearer</strong> is the keystone figure around whom victory is built:</p>
+        <ol>
+          <li><strong>Reconnaissance:</strong> only Lighthouses and Observers can accurately measure enemy Shinsu Surface and Mass and calculate the battlefield.</li>
+          <li><strong>Buffing Wave Controllers:</strong> per Tower canon, the Lighthouse absorbs part of the mental load, making it easier for a Wave Controller to sustain already-created Bangs.</li>
+          <li><strong>Managing Group "Luck":</strong> it is the Light Bearer who distributes the starting team Luck bonus before a test (or redistributes accumulated Luck across the squad mid-battle). And this spawns living drama: an honest Light Bearer will pull up a weak ally on a critical turn, whereas a high-Protest Light Bearer might very well <strong>hoard and redirect</strong> team Luck toward their own secret plan.</li>
+        </ol>
+
+        <h4>8. How a Clash Looks in Practice</h4>
+        <p>Suppose in a test Character A needs to escape Character B's pursuit, and neither has a preset escape skill:</p>
+        <ol>
+          <li>The GM determines which stats apply to the scene (for instance, <code>Physical Capabilities + Intelligence + Willpower</code>—allowing a clever hero to outthink a faster pursuer using knowledge of the location).</li>
+          <li>Each decides how much of their <strong>Luck</strong> they are willing to invest into this burst.</li>
+          <li>That Luck is multiplied by their personal coefficient <code>Loyalty / Protest</code> (or the reverse—depending on whether they are running for the team's plan or pulling off a solo betrayal).</li>
+          <li>The totals are compared: whoever has the higher final score wins. No roulette—only calculation, accumulated resource, and staying true to your character.</li>
+        </ol>
+        <p>And between tests, characters <strong>train</strong> (roleplaying a training session grants <code>+1</code> to a stat plus a bit of EXP), buy skills, <strong>teach one another</strong> abilities of other classes bypassing the "shop" (earning mutual EXP for it), and climb to the next floor.</p>
       </div>
 
-      <div class="entry-tab" data-tab="Social, Luck & Non-RNG Resolution Math">
-        <h4>Social-Tactical Parameters: PARACULE'S REVOLUTION!!!</h4>
-        <p>The overarching goal of the system is injecting a dynamic behavioral probability variable without relying on dice:</p>
-        <ul>
-          <li><strong>Protest Potential (1 to 10):</strong> Unique character stat measuring inclination toward rebellion/sabotage (1 = cooperative; 10 = eager to sabotage). Allows the character to "hoard" Luck percentages—especially during betrayal and sabotage—while subtracting that percentage during obedient cooperation.</li>
-          <li><strong>Loyalty (1 to 10):</strong> Unique character evaluation of attachment to a specific team (1 = disregards the team; 10 = deeply treasures the team).</li>
-          <li><strong>Dividend / Divisor Interaction:</strong> The two stats act against each other as dividend and divisor. During team cooperation and obeying the leader, Loyalty suppresses Protest (Loyalty acts as the divisor); during defection, ignoring orders, or hindering the mission, Protest outweighs Loyalty!</li>
-        </ul>
-
-        <h4>Luck, Resolution Formula &amp; XP Economy</h4>
-        <ul>
-          <li><strong>Luck (Dynamic Roleplay Variable):</strong> Earned through quests and episodes; roleplaying small realistic details (eating, going to the bathroom, catching a cold); quality of in-character portrayal; and out-of-character contests.</li>
-          <li><strong>Non-RNG Resolution Calculation:</strong> If a character has a skill matching their level, they use it with <strong>100% certainty of the intended outcome</strong>. Otherwise, involved stats, Luck, and team stance are calculated. <em>Example:</em> In a tournament, Character A must escape pursuit by Character B without an escape skill:<br>
-          <code>(Physical Ability + Intelligence + Willpower + Portion of Luck) × (Protest / Loyalty)</code><br>
-          (dropping Intelligence or Willpower depending on terrain, duration, class, and balancing tests). Character B calculates the matching formula, or the total is compared against a fixed target number.</li>
-          <li><strong>XP &amp; Training:</strong> XP is spent primarily on buying new skills (skills need not match one's Position; stronger skills are harder to master; players can teach skills to each other bypassing the shop and gaining mutual XP). Roleplaying training always grants minor XP plus <strong>+1 to the trained stat</strong> (carefully calibrated for episodic play across varying Floors).</li>
-          <li><strong>Skill Power Output:</strong> Even though flat attack numbers aren't used, Shinsu skill strength, spatial coverage, and the effort required for a target to survive an attack scale directly with <strong>Baang–Surface–Mass</strong> and <strong>Skill Rank</strong>.</li>
-        </ul>
-      </div>
-
-      <div class="entry-tab" data-tab="5-Character Prototype Squad (Full)">
-        <table>
-          <thead>
-            <tr>
-              <th>Profile</th>
-              <th>Data (Personality &amp; Role)</th>
-              <th>Stat Template (Blank Test Sheet)</th>
-              <th>Skills (3 Concrete Actions Each)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Light Bearer; Anima</strong><br>Carolina Valor<br>Rank: <strong>7D</strong></td>
-              <td>Carolina values common sense and calculation above all else. Naturally soft-hearted and largely liberal, she trained herself to apply intellect to virtually every issue. Accustomed to thinking several steps ahead, she became notorious for her cunning—like many other Light Bearers.</td>
-              <td>Luck:<br>Physical Ability:<br>Weapon:<br>Weapon Mastery:<br>Intelligence:<br>Willpower:<br>Inventory:<br><strong>Shinsu Control:</strong> Baang / Surface / Mass<br><strong>Team Attitude:</strong> Loyalty / Protest</td>
-              <td>
-                <strong>Shinsu Beast:</strong> Shinsu takes the form of a giant serpent capable of carrying several people inside. Smooth scales aid fluid movement and protect against physical attacks as well as Shinsu attacks below Rank 5E. Transport ability.<br>
-                <strong>Speed Control:</strong> Shinsu turns viscous/adhesive around enemies, impeding movement.<br>
-                <strong>Labyrinth:</strong> Lighthouses form walls and arrange themselves into a labyrinth within the Light Bearer's space.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Scout</strong><br>Sonwak<br>Rank: <strong>9D</strong></td>
-              <td>Sonwak does not adapt well to society. Etiquette and rules of propriety are alien to him. Otherwise he appears friendly and spontaneous, yet he is quite secretive and always ready to strike from behind someone's back.</td>
-              <td>Luck:<br>Physical Ability:<br>Weapon:<br>Weapon Mastery:<br>Intelligence:<br>Willpower:<br>Inventory:<br><strong>Shinsu Control:</strong> Baang / Surface / Mass<br><strong>Team Attitude:</strong> Loyalty / Protest</td>
-              <td>
-                <strong>Trap:</strong> The Scout conceals his trail, lays a false one, and sets traps along both. Traps can be pre-prepared devices (supply declared at game start) or created on the spot using Shinsu.<br>
-                <strong>Total Vanish:</strong> The Scout conceals himself so thoroughly that only a Guide can detect him.<br>
-                <strong>Ambush Strike:</strong> Instantly traverses a large distance (up to 100 meters) for a single precise attack.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Guide</strong><br>Vene Rossa<br>Rank: <strong>5D</strong></td>
-              <td>In daily life Vene avoids competition, settling for the middle ground. Cold, nearly indifferent, she "goes with the flow." Yet when her own interests are at stake, she gives everything she has—often catching everyone completely off guard. Amphibian.</td>
-              <td>Luck:<br>Physical Ability:<br>Weapon:<br>Weapon Mastery:<br>Intelligence:<br>Willpower:<br>Inventory:<br><strong>Shinsu Control:</strong> Baang / Surface / Mass<br><strong>Team Attitude:</strong> Loyalty / Protest</td>
-              <td>
-                <strong>Devouring Fish:</strong> Shinsu shaped into fish surrounds an opponent, drains their Shinsu, and empowers the Guide.<br>
-                <strong>Whirlpool:</strong> Shinsu vortices surround and separate opponents, dealing damage and cutting off breathing.<br>
-                <strong>Carnivorous Fish:</strong> Fish overcharged with Shinsu swarm and tear at the enemy's skin.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Fisherman, Wonsula</strong><br>Shamms<br>Rank: <strong>3D</strong></td>
-              <td>Secretive, capricious, confrontational. Shamms starts a scandal everywhere, whether there is reason for it or not. At the same time, he is willing to walk over heads—strictly the heads of criminals. Suffers from a hyper-acute sense of justice, yet still knows not to take a fall for someone else.</td>
-              <td>Luck:<br>Physical Ability:<br>Weapon:<br>Weapon Mastery:<br>Intelligence:<br>Willpower:<br>Inventory:<br><strong>Shinsu Control:</strong> Baang / Surface / Mass<br><strong>Team Attitude:</strong> Loyalty / Protest</td>
-              <td>
-                <strong>Seal:</strong> A Shinsu circle used by the Wonsula as a seal, preventing anyone from opening the sealed object without breaking it using Shinsu power greater than Shamms's.<br>
-                <strong>Chain Destruction:</strong> The Fisherman channels Shinsu into enemies so that an attack hitting the nearest foe inflicts equal damage on the rest.<br>
-                <strong>Targeted Attack:</strong> Strikes the most vulnerable spot of either a single enemy or a group.
-              </td>
-            </tr>
-            <tr>
-              <td><strong>Spear Bearer, Defender</strong><br>Lora<br>Rank: <strong>1D</strong></td>
-              <td>Lora speaks little, simply following those she is sworn to protect. She is humble and rarely voices complaints. Enjoys simple pastimes and stays quite optimistic. Genuinely naive and guileless.</td>
-              <td>Luck:<br>Physical Ability:<br>Weapon:<br>Weapon Mastery:<br>Intelligence:<br>Willpower:<br>Inventory:<br><strong>Shinsu Control:</strong> Baang / Surface / Mass<br><strong>Team Attitude:</strong> Loyalty / Protest</td>
-              <td>
-                <strong>Circle of Opportunity:</strong> A designated stance where both Defender and Spear Bearer abilities perform at peak efficiency. A specifically marked zone from which Lora hurls spears and bars enemies from entering; while marked, both positions gain a noticeable boost.<br>
-                <strong>Sinkhole:</strong> Lifts a massive volume of earth, knocking enemies back and blinding their field of vision with dust.<br>
-                <strong>Dust-Bullets:</strong> Airborne stones are fired as buckshot and projectiles at the nearest foes.
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="entry-tab" data-tab="Prototype Test Squad (5 Characters)" data-wide="true">
+        <p><strong>Group for testing the mechanics:</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Profile</th>
+                <th>Character Data</th>
+                <th>Stats Sheet Template</th>
+                <th>Skills</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Light Bearer; Anima</strong><br>Carolina Valor<br>Rank: 7D</td>
+                <td>Carolina values common sense and calculation above all else. Naturally soft-hearted and largely liberal by temperament, she trained herself to rely on intellect in resolving the vast majority of matters. Accustomed to thinking several steps ahead, she became notorious for her cunning—just like so many other Light Bearers.</td>
+                <td>
+                  <strong>Luck:</strong><br>
+                  <strong>Physical Abilities:</strong><br>
+                  <strong>Weapon:</strong><br>
+                  <strong>Weapon Mastery:</strong><br>
+                  <strong>Intelligence:</strong><br>
+                  <strong>Willpower:</strong><br>
+                  <strong>Inventory:</strong><br>
+                  <strong>Shinsu Control:</strong><br>
+                  Room (Bang):<br>
+                  Surface (Myun):<br>
+                  Mass (Soo):<br>
+                  <strong>Attitude to Team:</strong><br>
+                  Loyalty:<br>
+                  Protest:
+                </td>
+                <td>
+                  <strong>Shinsu Beast:</strong> Shinsu takes the shape of a giant serpent capable of carrying several people inside. Its smooth scales aid slick movement and protect against physical attacks as well as Shinsu attacks below rank 5E. A transport ability.<br><br>
+                  <strong>Speed Control:</strong> Shinsu turns sticky around enemies, hindering their movement.<br><br>
+                  <strong>Labyrinth:</strong> Lighthouses form walls and arrange themselves into a labyrinth inside the Light Bearer's space.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Scout</strong><br>Sonwak<br>Rank: 9D</td>
+                <td>Sonwak does not adapt very well to society. Etiquette is alien to him, as are rules of propriety. Otherwise he seems friendly and spontaneous, yet he is quite secretive and always ready to strike from behind someone's back.</td>
+                <td>
+                  <strong>Luck:</strong><br>
+                  <strong>Physical Abilities:</strong><br>
+                  <strong>Weapon:</strong><br>
+                  <strong>Weapon Mastery:</strong><br>
+                  <strong>Intelligence:</strong><br>
+                  <strong>Willpower:</strong><br>
+                  <strong>Inventory:</strong><br>
+                  <strong>Shinsu Control:</strong><br>
+                  Room (Bang):<br>
+                  Surface (Myun):<br>
+                  Mass (Soo):<br>
+                  <strong>Attitude to Team:</strong><br>
+                  Loyalty:<br>
+                  Protest:
+                </td>
+                <td>
+                  <strong>Trap:</strong> The Scout conceals his trail, lays a false one, and sets traps along both. Traps come in two types: using pre-prepared devices and created on the spot using Shinsu. The stock of trap-laying devices is specified at the start of the game.<br><br>
+                  <strong>Total Vanish:</strong> The Scout hides himself so thoroughly that only a Guide can detect him.<br><br>
+                  <strong>Ambush Strike:</strong> Instantly traverses a long distance (up to a hundred meters) for a single precise attack.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Wave Controller</strong><br>Vene Rossa<br>Rank: 5D</td>
+                <td>In everyday life, Vene tries to avoid competition, contenting herself with something middling. Cold, almost indifferent, and "goes with the flow." Yet when her own interests are on the line, she gives everything she has—which always comes as a complete surprise. Amphibian.</td>
+                <td>
+                  <strong>Luck:</strong><br>
+                  <strong>Physical Abilities:</strong><br>
+                  <strong>Weapon:</strong><br>
+                  <strong>Weapon Mastery:</strong><br>
+                  <strong>Intelligence:</strong><br>
+                  <strong>Willpower:</strong><br>
+                  <strong>Inventory:</strong><br>
+                  <strong>Shinsu Control:</strong><br>
+                  Room (Bang):<br>
+                  Surface (Myun):<br>
+                  Mass (Soo):<br>
+                  <strong>Attitude to Team:</strong><br>
+                  Loyalty:<br>
+                  Protest:
+                </td>
+                <td>
+                  <strong>Devouring Fish:</strong> Shinsu shaped like fish surrounds the opponent, drains Shinsu from them, and empowers the Wave Controller.<br><br>
+                  <strong>Whirlpool:</strong> Vortexes of Shinsu surround and separate opponents, dealing damage and blocking their breathing.<br><br>
+                  <strong>Carnivorous Fish:</strong> Fish overflowing with Shinsu attack the enemy, tearing away their skin.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Fisherman, Wonsula</strong><br>Shamms<br>Rank: 3D</td>
+                <td>Secretive, capricious, confrontational. Shamms will start a scandal anywhere, whether there was a reason for it or not. At the same time, he is willing to walk over heads—but only the heads of criminals. Suffers from an acute sense of justice, yet still knows how not to take a fall for someone else.</td>
+                <td>
+                  <strong>Luck:</strong><br>
+                  <strong>Physical Abilities:</strong><br>
+                  <strong>Weapon:</strong><br>
+                  <strong>Weapon Mastery:</strong><br>
+                  <strong>Intelligence:</strong><br>
+                  <strong>Willpower:</strong><br>
+                  <strong>Inventory:</strong><br>
+                  <strong>Shinsu Control:</strong><br>
+                  Room (Bang):<br>
+                  Surface (Myun):<br>
+                  Mass (Soo):<br>
+                  <strong>Attitude to Team:</strong><br>
+                  Loyalty:<br>
+                  Protest:
+                </td>
+                <td>
+                  <strong>Seal:</strong> A Shinsu circle is used by the Wonsula as a seal, preventing anyone from opening the sealed object without destroying the seal using Shinsu power greater than Shamms's.<br><br>
+                  <strong>Chain Destruction:</strong> The Fisherman directs Shinsu energy at enemies so that an attack on the nearest foe inflicts equal damage upon the rest.<br><br>
+                  <strong>Targeted Attack:</strong> The Fisherman strikes the single most vulnerable spot, whether of a group or an individual enemy.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Spear Bearer, Defender</strong><br>Lora<br>Rank: 1D</td>
+                <td>Lora says very little, simply following those she is sworn to protect. She is humble and rarely voices complaints. She enjoys simple amusements and is quite optimistic. Genuinely naive and spontaneous.</td>
+                <td>
+                  <strong>Luck:</strong><br>
+                  <strong>Physical Abilities:</strong><br>
+                  <strong>Weapon:</strong><br>
+                  <strong>Weapon Mastery:</strong><br>
+                  <strong>Intelligence:</strong><br>
+                  <strong>Willpower:</strong><br>
+                  <strong>Inventory:</strong><br>
+                  <strong>Shinsu Control:</strong><br>
+                  Room (Bang):<br>
+                  Surface (Myun):<br>
+                  Mass (Soo):<br>
+                  <strong>Attitude to Team:</strong><br>
+                  Loyalty:<br>
+                  Protest:
+                </td>
+                <td>
+                  <strong>Circle of Opportunity:</strong> An occupied position in which the abilities of both Defender and Spear Bearer manifest at their peak. A specially marked area from which Lora rains spears while keeping opponents out. When drawn, both sets of abilities increase noticeably.<br><br>
+                  <strong>Sinkhole:</strong> Raises a massive volume of earth, pushing enemies back and blinding their field of vision with dust.<br><br>
+                  <strong>Dust-Bullets:</strong> Stones lifted into the air are used as buckshot and bullets, firing at nearby enemies.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </article>
 
-    
     <!-- ========== ADD NEW WORK BLOCKS ABOVE THIS LINE ========== -->
   </div>
 
   <script>
-    // 1. Fixed Collection Definitions (counts update automatically from #works-source)
     const collections = [
       { id: "ai-systems", title: "AI Mechanics & Systemic Prompts", desc: "Stateful HUD counters, faction triggers, anti-drift pacing rules, and paired dual-POV bots." },
       { id: "psych-realism", title: "Psychological Realism & Moral Grayness", desc: "Deep character motivation, trauma, manipulation matrices, and morally compromised protagonists." },
-      { id: "hard-systems", title: "Physics, Chemistry & Hard Magic", desc: "String-theory cosmology, chemical/matter manipulation, harmonic resonance, and physiological magic." },
+      { id: "hard-systems", title: "Physics, Chemistry & Hard Magic", desc: "Dice-free RPG math, Shinsu physics, string-theory cosmology, and chemical/matter manipulation." },
       { id: "child-orphan", title: "Child & Orphan Perspectives", desc: "Orphan survival, cult upbringing, coming-of-age guilt, and juvenile viewpoints without sugarcoating." },
       { id: "non-human", title: "Non-Human POV & Alien Minds", desc: "Kobold anthropology, reptilian biology, dragoness temporality, and yoma instincts without caricature." },
       { id: "worldbuilding", title: "Worldbuilding, Lore & Cast Series", desc: "Original societies, religious/political architectures, and multi-character ecosystems." },
-      { id: "fandom-ip", title: "Fandom / IP Integrations", desc: "Canon-grounded expansions across Tokyo Ghoul, Harry Potter, Genshin Impact, D&D, Owari no Seraph, and Tower of God." }
+      { id: "fandom-ip", title: "Fandom / IP Integrations", desc: "Canon-grounded expansions across Tower of God, Tokyo Ghoul, Harry Potter, Genshin Impact, D&D, and Owari no Seraph." }
     ];
 
-    // 2. Parse all <article class="work-entry"> blocks from #works-source
     function loadWorksFromDOM() {
       const nodes = document.querySelectorAll("#works-source .work-entry");
       return Array.from(nodes).map(el => {
@@ -764,6 +901,7 @@
         const tabs = Array.from(tabNodes).map(t => ({
           label: t.dataset.tab || "Section",
           mono: t.dataset.mono === "true",
+          wide: t.dataset.wide === "true",
           html: t.innerHTML.trim()
         }));
 
@@ -791,7 +929,6 @@
     const allTags = [...new Set(projects.flatMap(p => p.tags))].sort();
     const allSeries = [...new Set(projects.map(p => p.series).filter(Boolean))];
 
-    // 3. State
     let activeUniverse = "all";
     let activeCollection = null;
     let activeSeries = null;
@@ -943,21 +1080,11 @@
       renderArchive();
     }
 
-    // Event Delegation
     document.addEventListener("click", (e) => {
       const uBtn = e.target.closest("[data-universe]");
-      if (uBtn) {
-        activeUniverse = uBtn.dataset.universe;
-        updateUI();
-        return;
-      }
+      if (uBtn) { activeUniverse = uBtn.dataset.universe; updateUI(); return; }
       const sBtn = e.target.closest("[data-series]");
-      if (sBtn) {
-        const s = sBtn.dataset.series;
-        activeSeries = activeSeries === s ? null : s;
-        updateUI();
-        return;
-      }
+      if (sBtn) { const s = sBtn.dataset.series; activeSeries = activeSeries === s ? null : s; updateUI(); return; }
       const colBtn = e.target.closest("[data-collection]");
       if (colBtn) {
         const id = colBtn.dataset.collection;
@@ -975,25 +1102,19 @@
         return;
       }
       const openBtn = e.target.closest("[data-open]");
-      if (openBtn) {
-        openModal(openBtn.dataset.open);
-        return;
-      }
+      if (openBtn) { openModal(openBtn.dataset.open); return; }
     });
 
     resetBtn.addEventListener("click", () => {
-      activeUniverse = "all";
-      activeCollection = null;
-      activeSeries = null;
-      activeTag = null;
-      updateUI();
+      activeUniverse = "all"; activeCollection = null; activeSeries = null; activeTag = null; updateUI();
     });
 
-    // Full-Text Dossier Reader Modal
+    // Split-Pane Full-Text Dossier Reader
     const modalOverlay = document.getElementById("project-modal");
     const modalClose = document.getElementById("modal-close");
     const modalTabsEl = document.getElementById("modal-tabs");
     const modalScrollEl = document.getElementById("modal-scroll");
+    const modalHeadingEl = document.getElementById("modal-section-heading");
     let currentProject = null;
 
     function selectModalTab(idx) {
@@ -1001,18 +1122,18 @@
       modalTabsEl.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
 
       if (idx === currentProject.tabs.length) {
-        // "Full Sheet (All Sections)" view
+        modalHeadingEl.textContent = "Full Sheet (All Sections)";
         modalScrollEl.innerHTML = currentProject.tabs.map(t => `
-          <div class="doc-section ${t.mono ? "doc-mono" : ""}">
+          <div class="doc-section ${t.mono ? "doc-mono" : ""} ${t.wide ? "doc-wide" : ""}">
             <span class="doc-section-title">${t.label}</span>
             ${t.html}
           </div>
         `).join("");
       } else {
         const t = currentProject.tabs[idx];
+        modalHeadingEl.textContent = t.label;
         modalScrollEl.innerHTML = `
-          <div class="doc-section ${t.mono ? "doc-mono" : ""}">
-            <span class="doc-section-title">${t.label}</span>
+          <div class="doc-section ${t.mono ? "doc-mono" : ""} ${t.wide ? "doc-wide" : ""}">
             ${t.html}
           </div>
         `;
@@ -1025,8 +1146,9 @@
       if (!p) return;
       currentProject = p;
 
-      document.getElementById("modal-badges").innerHTML = `${badgesHTML(p)}<span class="word-count" style="margin-left:auto;">${p.format} • ~${p.wordCount.toLocaleString()} words</span>`;
+      document.getElementById("modal-badges").innerHTML = badgesHTML(p);
       document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-wordcount").textContent = `${p.format} • ~${p.wordCount.toLocaleString()} words`;
       document.getElementById("modal-tags").innerHTML = createTagButtons(p.tags, false);
       document.getElementById("modal-tagline").textContent = p.tagline ? `"${p.tagline}"` : "";
 
