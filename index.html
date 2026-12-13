@@ -5073,23 +5073,28 @@
     }
 
     function renderFeatured() {
-      const featuredOrder = [
-   "tog-dice-free-rpg",            // 1. Башня Бога (системы + геймдизайн)
-   "potato-kobold-lore",           // 2. Картошка (нечеловеческий POV + лор расы)
-   "isabella-oliva",               // 3. Изабелла (психологическая драма из 1 фразы)
-   "annelisa-human-mother-puppies",// 4. Аннелиза (теплая сказка + ботаника/AI)
-   "exiled-noblewoman-abbey-ensemble", // 5. Аббатство (экосистема из 8 персонажей)
-   "psyche-calyptra-moths"         // 6. Психея (HUD-счетчик + контроль дрейфа LLM)
- ];
-
- function renderFeatured() {
-   const featured = projects
-     .filter(p => p.featured)
-     .sort((a, b) => {
-       const ia = featuredOrder.indexOf(a.id);
-       const ib = featuredOrder.indexOf(b.id);
-       return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
-     });
+      const featured = projects.filter(p => p.featured);
+      if (!featured.length) {
+        featuredEl.innerHTML = `<div class="empty-state">No featured works yet. Set <code>data-featured="true"</code> on a work block.</div>`;
+        return;
+      }
+      featuredEl.innerHTML = featured.map(p => `
+        <article class="featured-card">
+          <div>
+            <div class="card-top-meta">
+              <div class="badges-row">${badgesHTML(p)}<span class="badge badge-featured">★ Featured</span></div>
+              <span class="word-count">${p.tabs.length} sections • ~${p.wordCount.toLocaleString()} words</span>
+            </div>
+            <h3>${p.title}</h3>
+            ${p.tagline ? `<p class="tagline">"${p.tagline}"</p>` : ""}
+            <div class="format-line">${p.format}</div>
+          </div>
+          <div>
+            <div class="tags-list">${createTagButtons(p.tags)}</div>
+            <button class="read-link" data-open="${p.id}">Open full unabridged dossier →</button>
+          </div>
+        </article>
+      `).join("");
     }
 
     function renderCollections() {
