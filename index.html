@@ -5072,8 +5072,22 @@
       }).join("");
     }
 
-    function renderFeatured() {
-      const featured = projects.filter(p => p.featured);
+function renderFeatured() {
+      const featuredOrder = [
+        "tog-dice-free-rpg",
+        "potato-kobold-lore",
+        "isabella-oliva",
+        "annelisa-human-mother-puppies",
+        "exiled-noblewoman-abbey-ensemble",
+        "psyche-calyptra-moths"
+      ];
+      const featured = projects
+        .filter(p => p.featured)
+        .sort((a, b) => {
+          const ia = featuredOrder.indexOf(a.id);
+          const ib = featuredOrder.indexOf(b.id);
+          return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib);
+        });
       if (!featured.length) {
         featuredEl.innerHTML = `<div class="empty-state">No featured works yet. Set <code>data-featured="true"</code> on a work block.</div>`;
         return;
